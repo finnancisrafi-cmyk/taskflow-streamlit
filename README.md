@@ -1,10 +1,15 @@
-# TaskFlow Web Application
+# TaskFlow — Streamlit
+Port dari TaskFlow PHP/MySQL ke Python/Streamlit dan SQLite untuk demo workshop. Fitur: registrasi, login, logout, CRUD tugas per akun, prioritas, tenggat, filter, pencarian, statistik. Akun baru harus didaftarkan; data dari PHP tidak diimpor.
 
-TaskFlow adalah aplikasi manajemen tugas berbasis web yang dikembangkan menggunakan PHP, MySQL (XAMPP), dan Tailwind CSS untuk antarmuka pengguna yang modern dan bersih.
+## Hosting
+1. Buat repository GitHub bernama `taskflow-streamlit`.
+2. Upload semua isi folder ini (app.py, storage.py, requirements.txt, README.md, .gitignore, dan opsional .streamlit/config.toml).
+3. Buka https://share.streamlit.io/ dan masuk dengan akun GitHub.
+4. Create app, pilih repository, branch main, main file app.py, lalu Deploy.
 
-## Cara Instalasi & Menjalankan di XAMPP:
-1. Pastikan **XAMPP** (Apache dan MySQL) sudah berjalan melalui XAMPP Control Panel.
-2. Ekstrak folder `taskflow` ini ke dalam direktori htdocs XAMPP (`C:\xampp\htdocs\taskflow`).
-3. Buka browser dan akses **phpMyAdmin** (`http://localhost/phpmyadmin`).
-4. Buat database baru dengan nama `taskflow_db`, atau impor file `db/schema.sql`.
-5. Buka aplikasi di browser melalui URL: `http://localhost/taskflow/`.
+## Lokal
+```
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+Buka http://localhost:8501. Database dibuat otomatis. SQLite di Streamlit Cloud tidak dijamin bertahan saat reboot/redeploy. Gunakan database eksternal untuk produksi. Login tersimpan selama sesi Streamlit; refresh bisa meminta login ulang. Jangan gunakan kata sandi pribadi untuk demo publik.
